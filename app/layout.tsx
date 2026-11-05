@@ -3,19 +3,25 @@ import "./globals.css";
 import Link from "next/link";
 
 //==============
-import type { Metadata } from 'next'
-import { ClerkProvider, Show, SignInButton, SignUpButton, UserButton } from '@clerk/nextjs'
-import { Geist, Geist_Mono } from 'next/font/google'
+import type { Metadata } from "next";
+import {
+  ClerkProvider,
+  Show,
+  SignInButton,
+  SignUpButton,
+  UserButton,
+} from "@clerk/nextjs";
+import { Geist, Geist_Mono } from "next/font/google";
 
 const geistSans = Geist({
-  variable: '--font-geist-sans',
-  subsets: ['latin'],
-})
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
+});
 
 const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
-  subsets: ['latin'],
-})
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
 
 export const metadata: Metadata = {
   title: "Laptop Management",
@@ -31,31 +37,23 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body suppressHydrationWarning>
-         <ClerkProvider>
-        <main className="content">{children}</main>
+        <ClerkProvider>
+          <main className="content">{children}</main>
 
-        <nav className="bottomNav">
-          <Link href="/">
-            <span>⌂</span>
-            Home
-          </Link>
+          <nav className="bottomNav" aria-label="Main navigation">
+            <Link href="/">
+              <span aria-hidden="true">⌂</span>
+              Home
+            </Link>
 
-          <Link href="/search">
-            <span>⌕</span>
-            Search
-          </Link>
-
-          <Link href="/profile">
-            <span>○</span>
-            Profile
-          </Link>
+            <Link href="/products">
+              <span aria-hidden="true">▤</span>
+              Products
+            </Link>
 
             <SignInButton />
-              <SignUpButton></SignUpButton>
-      
-      
-             </nav>
-
+            <SignUpButton />
+          </nav>
         </ClerkProvider>
       </body>
     </html>
