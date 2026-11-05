@@ -1,31 +1,22 @@
-import Image from 'next/image'
-
-// app/page.tsx
 export default function Home() {
   return (
     <section className="page">
-      <p className="eyebrow"></p>
-      <h1>Home</h1>
-     
+      <p className="eyebrow">RICH WEB APPS</p>
 
+      <h1>Laptop Management</h1>
 
-              
-
-     <p className="description">
-        
+      <p className="description">
+        A product management system for Dell, Lenovo and Acer laptops.
       </p>
 
       <div className="card">
-        <h2>Welcome!</h2>
-        <p>Welcome to the app.</p>
+        <h2>Welcome</h2>
 
-            <Image
-                src="https://tudublin11.b-cdn.net/icon_aE3ARq5Qudp3i6Ty-5dNtqpE3xtLwyfoWVviXshG_9o%3D.png"
-                width={200}
-                height={200}
-                alt="Picture of the author"
-            />
-
+        <p>
+          This application will allow you to browse laptops, view their
+          details, add new products, update existing products and remove
+          products from the catalogue.
+        </p>
       </div>
     </section>
   );
