@@ -15,27 +15,60 @@ export default function ProductsPage() {
     const [products, setProducts] = useState<Product[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
+    const [message, setMessage] = useState("");
+    const [deletingId, setDeletingId] = useState("");
+
+    async function getProducts() {
+        setError("");
+
+        try {
+            const response = await fetch("/api/getAllProducts");
+
+            if (!response.ok) {
+                throw new Error("Failed to load products");
+            }
+
+            const data: Product[] = await response.json();
+            setProducts(data);
+        } catch {
+            setError("Unable to load laptops. Please try refreshing the page.");
+        } finally {
+            setLoading(false);
+        }
+    }
 
     useEffect(() => {
-        async function loadProducts() {
-            try {
-                const response = await fetch("/api/getAllProducts");
-
-                if (!response.ok) {
-                    throw new Error("Failed to load products.");
-                }
-
-                const data: Product[] = await response.json();
-                setProducts(data);
-            } catch {
-                setError("Unable to load laptops. Please try refreshing the page.");
-            } finally {
-                setLoading(false);
-            }
-        }
-
-        loadProducts();
+        getProducts();
     }, []);
+
+    async function deleteProduct(id: string) {
+        setError("");
+        setMessage("");
+        setDeletingId(id);
+
+        try {
+            const response = await fetch(
+                `/api/deleteProduct?${new URLSearchParams({ id })}`,
+                {
+                    method: "DELETE",
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                setError(data.error || "Failed to delete product");
+                return;
+            }
+
+            setMessage("Laptop deleted successfully.");
+            await getProducts();
+        } catch {
+            setError("Unable to delete the laptop. Please try again.");
+        } finally {
+            setDeletingId("");
+        }
+    }
 
     return (
         <section className="page">
@@ -57,6 +90,8 @@ export default function ProductsPage() {
 
             {error && <p role="alert">{error}</p>}
 
+            {message && <p role="status">{message}</p>}
+
             {!loading && !error && products.length === 0 && (
                 <p>No laptops have been added yet.</p>
             )}
@@ -70,12 +105,27 @@ export default function ProductsPage() {
 
                         <p>{product.description}</p>
 
-                        <p className="productPrice">
-                            {new Intl.NumberFormat("en-IE", {
-                                style: "currency",
-                                currency: "EUR",
-                            }).format(product.price)}
-                        </p>
+                        <p className="productPrice">€{product.price}</p>
+
+                        <div className="productActions">
+                            <Link href={`/product?id=${product.id}`}>
+                                View details
+                            </Link>
+
+                            <Link href={`/products/edit?id=${product.id}`}>
+                                Edit
+                            </Link>
+
+                            <button
+                                className="button"
+                                type="button"
+                                onClick={() => deleteProduct(product.id)}
+                                disabled={deletingId !== ""}
+                                aria-label={`Delete ${product.brand} ${product.model}`}
+                            >
+                                {deletingId === product.id ? "Deleting..." : "Delete"}
+                            </button>
+                        </div>
                     </article>
                 ))}
             </div>

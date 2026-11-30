@@ -1,49 +1,49 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
-import { useRouter } from "next/navigation";
+import { useState } from "react";
 import Link from "next/link";
 
 export default function AddProductPage() {
-    const router = useRouter();
-
     const [brand, setBrand] = useState("");
     const [model, setModel] = useState("");
     const [price, setPrice] = useState("");
     const [description, setDescription] = useState("");
     const [error, setError] = useState("");
+    const [message, setMessage] = useState("");
     const [saving, setSaving] = useState(false);
 
-    async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-        event.preventDefault();
+    async function saveData() {
         setError("");
+        setMessage("");
         setSaving(true);
 
         try {
-            const response = await fetch("/api/addProduct", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                },
-                body: JSON.stringify({
-                    brand,
-                    model,
-                    price: Number(price),
-                    description,
-                }),
+            const params = new URLSearchParams({
+                brand,
+                model,
+                price,
+                description,
+            });
+
+            const response = await fetch(`/api/addProduct?${params}`, {
+                method: "GET",
+                cache: "no-store",
             });
 
             const data = await response.json();
 
             if (!response.ok) {
-                throw new Error(data.error || "Failed to add laptop");
+                setError(data.error || "Failed to add laptop");
+                return;
             }
 
-            router.push("/products");
-        } catch (error) {
-            setError(
-                error instanceof Error ? error.message : "Something went wrong"
-            );
+            setMessage("Laptop added successfully.");
+            setBrand("");
+            setModel("");
+            setPrice("");
+            setDescription("");
+        } catch {
+            setError("Unable to save the laptop. Please try again.");
         } finally {
             setSaving(false);
         }
@@ -55,13 +55,12 @@ export default function AddProductPage() {
             <h1>Add laptop</h1>
             <p className="description">Add a laptop to the catalogue.</p>
 
-            <form className="card productForm" onSubmit={handleSubmit}>
+            <div className="card productForm">
                 <label htmlFor="brand">Brand</label>
                 <select
                     id="brand"
                     value={brand}
                     onChange={(event) => setBrand(event.target.value)}
-                    required
                 >
                     <option value="">Choose a brand</option>
                     <option value="Dell">Dell</option>
@@ -74,7 +73,6 @@ export default function AddProductPage() {
                     id="model"
                     value={model}
                     onChange={(event) => setModel(event.target.value)}
-                    required
                 />
 
                 <label htmlFor="price">Price (€)</label>
@@ -85,7 +83,6 @@ export default function AddProductPage() {
                     step="0.01"
                     value={price}
                     onChange={(event) => setPrice(event.target.value)}
-                    required
                 />
 
                 <label htmlFor="description">Description</label>
@@ -94,17 +91,22 @@ export default function AddProductPage() {
                     rows={4}
                     value={description}
                     onChange={(event) => setDescription(event.target.value)}
-                    required
                 />
 
                 {error && <p role="alert">{error}</p>}
+                {message && <p role="status">{message}</p>}
 
-                <button className="button" type="submit" disabled={saving}>
+                <button
+                    className="button"
+                    type="button"
+                    onClick={saveData}
+                    disabled={saving}
+                >
                     {saving ? "Saving..." : "Add laptop"}
                 </button>
 
-                <Link href="/products">Cancel</Link>
-            </form>
+                <Link href="/products">Back to products</Link>
+            </div>
         </section>
     );
 }
