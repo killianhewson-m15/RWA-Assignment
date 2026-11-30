@@ -141,3 +141,79 @@ h1 {
   color: #171717;
   font-size: 22px;
 }
+
+.productGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.productCard {
+  flex: initial;
+}
+
+.productCard p {
+  line-height: 1.5;
+}
+
+.productCard .productPrice {
+  margin-top: 16px;
+  color: #171717;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+@media (min-width: 600px) {
+  .productGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.productForm {
+  display: flex;
+  flex: initial;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.productForm label {
+  font-weight: 600;
+}
+
+.productForm input,
+.productForm select,
+.productForm textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background: white;
+  color: #171717;
+  font: inherit;
+}
+
+.productForm textarea {
+  resize: vertical;
+}
+
+.button {
+  display: inline-block;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #171717;
+  color: white;
+  font: inherit;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.pageActions {
+  margin-bottom: 20px;
+}

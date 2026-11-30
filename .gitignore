@@ -1,1 +1,15 @@
-node_modules
+node_modules/
+.next/
+out/
+.idea/
+
+.env
+.env.*
+!.env.example
+
+pb_data/
+pocketbase.exe
+
+playwright-report/
+test-results/
+*.tsbuildinfo
