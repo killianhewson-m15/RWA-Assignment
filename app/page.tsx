@@ -1,23 +1,63 @@
+"use client";
+
+import { useEffect, useState } from "react";
+
+type HomepageText = {
+    eyebrow: string;
+    title: string;
+    description: string;
+    welcomeTitle: string;
+    welcomeText: string;
+};
+
 export default function Home() {
-  return (
-    <section className="page">
-      <p className="eyebrow">RICH WEB APPS</p>
+    const [homepage, setHomepage] = useState<HomepageText | null>(null);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
 
-      <h1>Laptop Management</h1>
+    useEffect(() => {
+        async function getHomepageText() {
+            try {
+                const response = await fetch("/api/getRedisData", {
+                    cache: "no-store",
+                });
 
-      <p className="description">
-        A product management system for Dell, Lenovo and Acer laptops.
-      </p>
+                if (!response.ok) {
+                    throw new Error("Failed to load homepage text");
+                }
 
-      <div className="card">
-        <h2>Welcome</h2>
+                const data: HomepageText = await response.json();
+                setHomepage(data);
+            } catch {
+                setError("Unable to load the homepage. Please try refreshing.");
+            } finally {
+                setLoading(false);
+            }
+        }
 
-        <p>
-          This application will allow you to browse laptops, view their
-          details, add new products, update existing products and remove
-          products from the catalogue.
-        </p>
-      </div>
-    </section>
-  );
+        getHomepageText();
+    }, []);
+
+    return (
+        <section className="page">
+            {loading && <p role="status">Loading homepage...</p>}
+
+            {error && <p role="alert">{error}</p>}
+
+            {homepage && (
+                <>
+                    <p className="eyebrow">{homepage.eyebrow}</p>
+
+                    <h1>{homepage.title}</h1>
+
+                    <p className="description">{homepage.description}</p>
+
+                    <div className="card">
+                        <h2>{homepage.welcomeTitle}</h2>
+                        <p>{homepage.welcomeText}</p>
+                    </div>
+                </>
+            )}
+        </section>
+    );
 }
