@@ -7,6 +7,11 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: "tudublin11.b-cdn.net",
       },
+      {
+        protocol: "https",
+        hostname: "res.cloudinary.com",
+        pathname: "/i6tl2gbd/image/upload/**",
+      },
     ],
   },
 

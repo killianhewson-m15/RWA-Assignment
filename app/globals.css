@@ -226,3 +226,11 @@ h1 {
   gap: 12px;
   margin-top: 16px;
 }
+
+.homepageImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 24px;
+  border-radius: 12px;
+}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 
 type HomepageText = {
     eyebrow: string;
@@ -54,7 +55,17 @@ export default function Home() {
 
                     <div className="card">
                         <h2>{homepage.welcomeTitle}</h2>
+
                         <p>{homepage.welcomeText}</p>
+
+                        <Image
+                            src="https://res.cloudinary.com/i6tl2gbd/image/upload/v1796238728/laptop.webp"
+                            width={600}
+                            height={400}
+                            sizes="(max-width: 600px) 100vw, 600px"
+                            alt="Laptop"
+                            className="homepageImage"
+                        />
                     </div>
                 </>
             )}
