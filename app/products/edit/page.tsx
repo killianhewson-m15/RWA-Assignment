@@ -29,7 +29,10 @@ export default function EditProductPage() {
 
             try {
                 const response = await fetch(
-                    `/api/getOne?${new URLSearchParams({ id: productId })}`
+                    `/api/getOne?${new URLSearchParams({ id: productId })}`,
+                    {
+                        cache: "no-store",
+                    }
                 );
 
                 const data = await response.json();

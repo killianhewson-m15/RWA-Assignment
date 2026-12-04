@@ -16,7 +16,11 @@ export async function GET(request: NextRequest) {
 
         const product = await db.collection("products").getOne(id);
 
-        return NextResponse.json(product);
+        return NextResponse.json(product, {
+            headers: {
+                "Cache-Control": "no-store",
+            },
+        });
     } catch (error) {
         console.error("Failed to fetch product:", error);
 
