@@ -234,3 +234,29 @@ h1 {
   margin-top: 24px;
   border-radius: 12px;
 }
+
+.chartCard {
+  flex: initial;
+  margin-bottom: 20px;
+}
+
+.chartContainer {
+  position: relative;
+  height: 300px;
+  margin-top: 20px;
+}
+
+#brandLineChart .ct-line {
+  stroke: #555555;
+  stroke-width: 3px;
+}
+
+#brandLineChart .ct-point {
+  stroke: #555555;
+  stroke-width: 10px;
+}
+
+#brandLineChart .ct-label {
+  color: #555555;
+  font-size: 13px;
+}
